@@ -1,0 +1,27 @@
+```gitignore
+# Data directory
+persistent_data/
+
+# SSH keys and certificates
+*.pem
+*.key
+*.crt
+*.pub
+
+# Docker
+.env
+docker-compose.override.yml
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db

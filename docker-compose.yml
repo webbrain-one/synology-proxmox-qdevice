@@ -1,0 +1,31 @@
+services:
+  qnetd:
+    container_name: proxmox-qdevice
+    build: .
+    restart: unless-stopped
+    ports:
+      - "22:22"     # SSH: Used ONLY during initial setup (auto-disables itself)
+      - "5403:5403"   # QNetd: Permanent port for cluster voting
+    environment:
+      # Root password for SSH (initial setup only)
+      - "ROOT_PASSWORD=${ROOT_PASSWORD:?Error: ROOT_PASSWORD must be set}"
+      # Configurable delay before lock (seconds)
+      - AUTO_LOCK_WAIT=${AUTO_LOCK_WAIT:-120}
+      # Number of successive detections required
+      - AUTO_LOCK_THRESHOLD=${AUTO_LOCK_THRESHOLD:-3}
+      # Timezone for logs
+      - TZ=Europe/Paris
+
+    volumes:
+      - ./persistent_data:/data
+    hostname: qdevice
+    read_only: false
+    tmpfs:
+      - /run
+      - /tmp
+    healthcheck:
+      test: ["CMD", "/healthcheck.sh"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
