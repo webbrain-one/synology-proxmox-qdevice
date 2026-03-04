@@ -2,7 +2,7 @@ services:
   qnetd:
     container_name: proxmox-qdevice
     build: .
-    restart: unless-stopped
+    restart: always
     ports:
       - "22:22"     # SSH: Used ONLY during initial setup (auto-disables itself)
       - "5403:5403"   # QNetd: Permanent port for cluster voting
